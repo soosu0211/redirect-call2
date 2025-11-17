@@ -2,7 +2,6 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="refresh" content="0;url=tel:01075358531">
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDDB468JRX"></script>
     <script>
@@ -14,10 +13,16 @@
         'send_page_view': true
       });
 
+      // 이벤트 먼저 보내기
       gtag('event', 'call_click', {
-        'event_category': 'link_click',
-        'event_label': 'from_naver_blog'
+        event_category: 'link_click',
+        event_label: 'from_naver_blog'
       });
+
+      // 500ms 뒤 리다이렉트
+      setTimeout(function() {
+          window.location.href = "tel:01075358531";
+      }, 500);
     </script>
 </head>
 <body>
